@@ -10,10 +10,10 @@ repository = "https://github.com/johanhelsing/noisy_bevy"
 version = "0.13.0"
 
 [dependencies]
-bevy = { version = "0.18", default-features = false, features = [
-    "bevy_asset",
-    "bevy_shader",
-] }
+bevy_math = { version = "0.18", default-features = false, optional = true }
+bevy_asset = { version = "0.18", default-features = false, optional = true }
+bevy_shader = { version = "0.18", default-features = false, optional = true }
+bevy_app = { version = "0.18", default-features = false, optional = true }
 
 [dev-dependencies]
 bevy = { version = "0.18", default-features = false, features = [
@@ -28,3 +28,20 @@ bevy_egui = { version = "0.39", default-features = false, features = [
     "default_fonts",
 ] }
 insta = "1.21"
+
+[features]
+default = [
+    "gpu",
+    "cpu",
+]
+
+gpu = [
+    "dep:bevy_app",
+    "dep:bevy_asset",
+    "dep:bevy_shader",
+]
+
+cpu = [
+    "dep:bevy_math",
+]
+
